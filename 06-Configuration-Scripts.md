@@ -1,0 +1,1 @@
+Script to configure Ingestion and Transformation pipelines is available as Script.PostDeployment.sql on the control database project. When a new data source is on boarded this script must be updated.
