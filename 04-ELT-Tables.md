@@ -106,3 +106,139 @@ Typical business rules for L1 Transformations:
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+# 4. L1TransformInstance
+L1TransformInstance table records the execution of each run of an L1 transform pipeline. This table is populated by transform pipeline and has capability to re-run in addition to providing basic audit logging capability and data lineage with ingested data.
+
+
+| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+|:---------------------------|:-------------|:-------------|:-------------|:-------------|
+|L1TransformInstanceID|S|System generated running number to identify an execution of Level 1 Transform|||
+|L1TransformID|S|Level 1 Transformation definition ID|||
+|IngestInstanceID|S|Ingest Instance that created this transformation record|||
+|IngestID|S|Ingest Definition ID|||
+|NotebookName|S|Name of the Databricks transform notebook||C1Transform-Generic|
+|NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||Shared/Common/C1|
+|InputRawFileSystem|S|File system/container where the raw files are located||raw|
+|InputRawFileFolder|S|Folder where the raw files are located||erp/gl/2020/11|
+|InputRawFile|S|Raw file name||erp_gl_20201104_07_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
+|InputRawFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header. Header=1, No Header=0||1|
+|OutputL1CurateFileSystem|S|File system/container where the transformed files will be written||trusted|
+|OutputL1CuratedFolder|S|Folder where the transformed files will be written||erp/gl/2020/11|
+|OutputL1CuratedFile|S|Transformed file name||mdw_npd_interval_data_20190912_16_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
+|OutputL1CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL1CuratedFileFormat|S|Type of transformed file||Parquet/ORC/CSV|
+|OutputL1CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
+|OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GL|
+|LookupColumns|S|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_dt|
+|OutputDWTable|S|DWH table that stores the transformed data||FIN.GL|
+|OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error and errorifexists|append|append|
+|IngestCount|S|Total number of records extracted from data source|||
+|L1TransformCount|S|Total Number of records after transformation|||
+|L1TransformStartTimestamp|S|Timestamp when the transform started|||
+|L1TransformEndTimestamp|S|Timestamp when the transformed finished - successful or otherwise|||
+|L1TransformStatus|S|Status of transformation. Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
+|RetryCount|S|Count of retries attempted on a failed transform. If the the count reaches MaxRetries, the transform will not attempt to retry. The count is reset after a successful run.|||
+|ActiveFlag|S|Flag (1/0) to indicate whether the transform instance is active or not. Flag set to active by default and will be reset after a successful run. A failed run will set the ActiveFlag until MaxRetries is reached|1||
+|ReRunL1TransformFlag|S/U|Flag (1/0) to rerun a transform. By default the flag is set to 0 after successful run. It has to be manually set for a re-run|0||
+|IngestADFPipelineRunID|S|GUID of the ADF Ingestion pipeline that created this record||31f5db5f-0b7d-469e-9e7b-6398231eadea|
+|L1TransformADFPipelineRunID|S|GUID of the ADF Transformation pipeline that executed this transform instance||bd9abf6f-8309-412d-b583-fc83db0430ea|
+|CreatedBy|S|User who created this record|LoginID||
+|CreatedTimestamp|S|Timestamp of record creation|Now||
+|ModifiedBy|S|User who modified this record|LoginID||
+|ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+# 5. L2TransformDefinition
+Level 2 Transformation is second level of transformation of data. L2TransformDefinition defines how transformation is configured to transform data from raw zone, curated1 zone and DWH and write the output to Curated2 zone and DWH.
+
+Typical L2 Transformations:
+- Aggregation
+- Redaction
+- Consolidation
+- Snapshots
+- Post processing
+
+| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+|:---------------------------|:-------------|:-------------|:-------------|:-------------|
+|L2TransformID|U|System generated sequence number to identify a Level 2 Transform configuration|||
+|IngestID|U|Ingestion workload for which this transformation applies to. An Ingestion workload can be transformed in more than one way.|||
+|L1TransformID|U|Level 1 transformation id for which this transformation applies to. A Level 1 transformation can be transformed in more than one way.|||
+|NotebookPath|U|Folder path where the transform notebook is located in Databricks workspace||Shared/Common/C2|
+|NotebookName|U|Name of the Databricks transform notebook|C2Transform-FromDWH-ToC2-Generic|
+|InputType|U|Type of data source for this transformation. Allowed values - Raw, Curated, Datawarehouse||
+|InputFileSystem|U|File system/container of input file. The input file could be in raw zone, trusted zone or curated  zone||trusted|
+|InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
+|InputFile|U|Input file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
+|InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|U|Flag (1/0) to indicate if the input file has a header. Header=1, No Header=0||1|
+|InputDWTable|U|Input DWHTable||FIN.GL|
+|DeltaName|U|High watermark timestamp column name for input DWH table||LAST_UPDATED|
+|LastDeltaDate|U|High watermark value for delta column||Today|
+|LastDeltaNumber|U||||High watermark running number column name for input DWH table||
+|MaxIntervalMinutes|U|Maximum time range in minutes for which data is extracted. The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes). If not specified the date range for extract is between LastDeltaDate and Now||*1 Day =1440 minutes,Daily Extract *1440/24= Hourly extract|
+|MaxIntervalNumber|U|Maximum number range for which data is extracted. The data is extracted from source for the range from LastDeltaNumber to (LastDeltaNumber +MaxIntervalNumber). If not specified the number range for extract is between LastDeltaNumber and current|||
+|MaxRetries|U|Maximum number of times a failed transformation will try to re-run before it gives up.||3||
+|OutputL2CurateFileSystem|U|File system/container where the transformed files will be written||curated|
+|OutputL2CuratedFolder|U|Folder where the transformed files will be written||erp/gl-snapshot/2020/11|
+|OutputL2CuratedFile|U|Transformed file name||erp_glsnapshot_202011.parquet|
+|OutputL2CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL2CuratedFileFormat|U|Type of transformed file||Parquet/ORC/CSV|
+|OutputL2CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
+|OutputDWStagingTable|U|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
+|LookupColumns|U|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|OutputDWTable|U|DWH table that stores the transformed data||FIN.GL_Snapshot|
+|OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error or errorifexists|append|append|
+|ActiveFlag|U|Flag(1/0) to activate/deactivate the transform. Active=1|||
+|CreatedBy|S|User who created this record|LoginID||
+|CreatedTimestamp|S|Timestamp of record creation|Now||
+|ModifiedBy|S|User who modified this record|LoginID||
+|ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+# 6. L2TransformInstance
+L2TransformInstance table records the execution of each run of an L2 transform pipeline. This table is populated by transform pipeline and has capability to re-run in addition to providing basic audit logging capability and data lineage with ingested and curated1 data.
+
+| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+|:---------------------------|:-------------|:-------------|:-------------|:-------------|
+|L2TransformInstanceID|S|System generated running number to identify an execution of Level 2 Transform|||
+|L2TransformID|S|Level 2 Transformation definition ID|||
+|IngestID|S|Ingest Definition ID|||
+|L1TransformID|S|Level 1 Transformation definition ID|||
+|NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||C2Transform-FromDWH-ToC2-Generic|
+|NotebookName|S|Name of the Databricks transform notebook||Shared/Common/C2|
+|InputFileSystem|S|File system/container where the input files are located. The input files could be located anywhere in the data lake - raw zone, curated 1 zone, curated 2 zone||trusted|
+|InputFileFolder|S|Folder where the input files are located||erp/gl/2020/11|
+|InputFile|S|Raw file name||erp_gl_20201105_00_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
+|InputFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header. Header=1, No Header=0||1|
+|InputDWTable|S|Name of DWH table is the input data is coming from DWH||FIN.GL|
+|DeltaName|S|High watermark column of DWH table. This could be a timestamp or running number field. If blank all records from InputDWTable is considered for transformation|||
+|DataFromTimestamp|S|From Timestamp of input data from DWH if DeltaName is a timestamp column|||
+|DataToTimestamp|S|To Timestamp of input data from DWH if DeltaName is a timestamp column|||
+|DataFromNumber|S|From Running Number of input data from DWH if DeltaName is a running number column|||
+|DataToNumber|S|To Running Number of input data from DWH if DeltaName is a running number column|||
+|OutputL2CurateFileSystem|S|File system/container where the transformed files are written||curated|
+|OutputL2CuratedFolder|S|Folder where the transformed files are written||erp/gl-snapshot/2020/11|
+|OutputL2CuratedFile|S|Transformed file name||gl_snapshot_202011.parquet|
+|OutputL2CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL2CuratedFileFormat|S|Format of the transformed file||parquet\|csv\|orc|
+|OutputL2CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
+|OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
+|LookupColumns|S|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|OutputDWTable|S|DWH table that stores the transformed data||FIN.GLSnapshot|
+|OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error and errorifexists|append|append|
+|InputCount|S|Number of input records|||
+|L2TransformCount|S|Number of transformed records|||
+|L2TransformStartTimestamp|S|Timestamp when the transformation started|||
+|L2TransformEndTimestamp|S|Timestamp when the transformation completed successful or otherwise|||
+|L2TransformStatus|S|Status of transformation. Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
+|RetryCount|S|Count of retries attempted on a failed transform. If the the count reaches MaxRetries, the transform will not attempt to retry. The count is reset after a successful run.|||
+|ActiveFlag|S|Flag (1/0) to indicate whether the transform instance is active or not. Flag set to active by default and will be reset after a successful run. A failed run will set the ActiveFlag until MaxRetries is reached||1|
+|ReRunL2TransformFlag|S/U|Flag (1/0) to rerun a transform. By default the flag is set to 0 after successful run. It has to be manually set for a re-run||0|
+|IngestADFPipelineRunID|S|GUID of the ADF Ingestion pipeline that created this record||31f5db5f-0b7d-469e-9e7b-6398231eadea|
+|L1TransformADFPipelineRunID|S|GUID of Level 1 Transformation Pipeline if available|||
+|L2TransformADFPipelineRunID|S|GUID of this transformation pipeline||357FCF99-8155-4A6F-BF86-DBB6F3528710|
+|CreatedBy|S|User who created this record|LoginID||
+|CreatedTimestamp|S|Timestamp of record creation|Now||
+|ModifiedBy|S|User who modified this record|LoginID||
+|ModifiedTimestamp|S|Timestamp of record creation|Now||
