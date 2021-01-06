@@ -69,6 +69,16 @@ L2 Transformations can be defined to use as source a file in Raw Zone, Trusted Z
 
 ![L2 Transform Definition](https://github.com/bennyaustin/elt-framework/blob/main/pictures/Azure%20Modern%20Data%20Platform%20-%20L2%20Transform%20Definition.png)
 
+# L2 Transform Instance
+An execution of L2Transformation Pipeline using the L1TransformDefinition will create a L2 Transform Instance record. The Ingest instance record will have the following data points
+* Reload flag
+* Transformation status
+* Details of Raw and Transformed file (container, folder and file)
+* Duration for which the pipeline ran
+* Audit datapoints
+* Lineage data points
+
+
 
 
 
