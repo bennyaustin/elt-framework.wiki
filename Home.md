@@ -14,3 +14,10 @@ ELT framework is a metadata based reusable and extendable orchestration framewor
 * Switch on, Switch off on demand
 * Extendable to add more features
 * Capability to integrate with Azure Diagnostics logging
+
+# What ELT Framework is not ? 
+This framework is not a
+* rules engine
+* code generator
+* Does not cater for streaming sources.
+
