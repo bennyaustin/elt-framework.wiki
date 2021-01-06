@@ -44,6 +44,31 @@ Trusted/Structured zone of the data lake is where the data from raw zone is enri
 * Removing system columns from source data
 * SCD patterns.
 
+![L1 Transform Definition](https://github.com/bennyaustin/elt-framework/blob/main/pictures/Azure%20Modern%20Data%20Platform%20-%20L1%20Transform%20Definition.png)
+
+# L1 Transform Instance
+An execution of L1Transformation Pipeline using the L1TransformDefinition will create a L1 Transform Instance record. The Ingest instance record will have the following data points
+* Reload flag
+* Transformation status
+* Details of Raw and Transformed file (container, folder and file)
+* Duration for which the pipeline ran
+* Audit datapoints
+* Lineage data points
+
+# L2 Transform Definition
+Level 2 transformation is where data loses it granularity through application of specific business rules. Typical transformations in this layer are:
+* Aggregation
+* Pivot/Un-Pivot
+* Redaction
+* Consolidation
+* Data mash-up from different source systems
+* Snapshots
+* Post processing
+* Fact and Dim
+L2 Transformations can be defined to use as source a file in Raw Zone, Trusted Zone or a table in DW
+
+![L2 Transform Definition](https://github.com/bennyaustin/elt-framework/blob/main/pictures/Azure%20Modern%20Data%20Platform%20-%20L2%20Transform%20Definition.png)
+
 
 
 
