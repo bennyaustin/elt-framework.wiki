@@ -1,4 +1,4 @@
-# IngestDefintition 
+# 1. IngestDefintition 
 IngestDefintition is a configuration table that specifies how the data is extracted from source systems to raw zone of data lake. Most of the columns in this table is populated by user supplied values usually through initialization scripts.
 
 | **Column**                    | **System/User**|**Description**|**Default**|**Example**|
@@ -38,7 +38,7 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | ModifiedBy                |S|User who updated this record|LoginID||
 | ModifiedTimestamp         |S|Timestamp of record update|Now||
 
-# IngestInstance
+# 2. IngestInstance
 IngestInstance table records the execution of each run of an ingest pipeline. This table is populated by ingestion pipeline and has capability to re-run in addition to providing basic audit logging capability
 
 | **Column**                    | **System/User**|**Description**|**Default**|**Example**|
@@ -67,3 +67,42 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
 |ADFIngestPipelineRunID|S|Data Factory GUID of Ingestion Pipeline||a1373a9d-36eb-4bf1-b8db-c382136f3b36|
+
+# 3. L1TransformDefinition
+Level 1 Transformation is application of business rules to raw data. L1TransformDefinition defines how transformation is configured to transform data from raw zone and write the output to Curated1 zone and DWH.
+
+Typical business rules for L1 Transformations:
+- De-duplication.
+- Data Cleansing.
+- Upserts.
+- Adding new attributes like Ring Fence data points.
+- Adding Audit data points
+
+| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+|:---------------------------|:-------------|:-------------|:-------------|:-------------|
+|L1TransformID|S|System generated running number that identifies a Level 1 Transform configuration|||
+|IngestID|U|Ingestion workload for which this transformation applies to. An Ingestion workload can be transformed in more than one way.|||
+|NotebookPath|U|Folder path where the transform notebook is located in Databricks workspace||Shared/Common/C1|
+|NotebookName|U|Name of the Databricks transform notebook||C1Transform-Generic|
+|InputRawFileSystem|U|File system/container where the raw files are located||raw|
+|InputRawFileFolder|U|Folder where the raw files are located||erp/gl/YYYY/MM|
+|InputRawFile|U|Raw file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
+|InputRawFileDelimiter|U|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|U|Flag (1/0) to indicate if the raw file has a header. Header=1, No Header=0||1|
+|OutputL1CurateFileSystem|U|File system/container where the transformed files will be written||trusted|
+|OutputL1CuratedFolder|U|Folder where the transformed files will be written||erp/gl/YYYY/MM|
+|OutputL1CuratedFile|U|Transformed file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
+|OutputL1CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL1CuratedFileFormat|U|Type of transformed file||Parquet/ORC/CSV|
+|OutputL1CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
+|OutputDWStagingTable|U|Temporary DWH table that stages the transformed data for MERGE updates. This field must be populated if you want to use Upsert to guarantee unique keys (as defined by LookupColumns). Set this field to NULL if you want to Insert all new records without checking for uniqueness (which may cause duplicate records) ||STG.FIN_GL|
+|LookupColumns|U|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|OutputDWTable|U|DWH table that stores the transformed data||FIN.GL|
+|OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite, ignore, error or errorifexists. "overwrite" – truncates all existing records from table before inserting new records. Use this if every load is a drop and full reload. "append" – keeps existing records, and inserts/updates new records into the table. Use this for delta loads. "ignore" – skips the insert/update if the data already exists in table. "error" or "errorifexists" – throws an exception if data already exists|append||
+|MaxRetries|U|Maximum number of times a failed transform will try to re-run before it gives up.|3||
+|DeltaName|U|Delta column name, same value as the ingest record DeltaName||last_updated|
+|ActiveFlag|U|Flag(1/0) to activate/deactivate the transform. Active=1|||
+|CreatedBy|S|User who created this record|LoginID||
+|CreatedTimestamp|S|Timestamp of record creation|Now||
+|ModifiedBy|S|User who modified this record|LoginID||
+|ModifiedTimestamp|S|Timestamp of record creation|Now||
