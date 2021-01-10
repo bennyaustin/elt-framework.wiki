@@ -38,6 +38,8 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | ModifiedBy                |S|User who updated this record|LoginID||
 | ModifiedTimestamp         |S|Timestamp of record update|Now||
 
+***
+
 # 2. IngestInstance
 IngestInstance table records the execution of each run of an ingest pipeline. This table is populated by ingestion pipeline and has capability to re-run in addition to providing basic audit logging capability
 
@@ -67,6 +69,8 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
 |ADFIngestPipelineRunID|S|Data Factory GUID of Ingestion Pipeline||a1373a9d-36eb-4bf1-b8db-c382136f3b36|
+
+***
 
 # 3. L1TransformDefinition
 Level 1 Transformation is application of business rules to raw data. L1TransformDefinition defines how transformation is configured to transform data from raw zone and write the output to Curated1 zone and DWH.
@@ -106,6 +110,8 @@ Typical business rules for L1 Transformations:
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+***
 
 # 4. L1TransformInstance
 L1TransformInstance table records the execution of each run of an L1 transform pipeline. This table is populated by transform pipeline and has capability to re-run in addition to providing basic audit logging capability and data lineage with ingested data.
@@ -148,6 +154,8 @@ L1TransformInstance table records the execution of each run of an L1 transform p
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+***
 
 # 5. L2TransformDefinition
 Level 2 Transformation is second level of transformation of data. L2TransformDefinition defines how transformation is configured to transform data from raw zone, curated1 zone and DWH and write the output to Curated2 zone and DWH.
@@ -194,6 +202,8 @@ Typical L2 Transformations:
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+***
 
 # 6. L2TransformInstance
 L2TransformInstance table records the execution of each run of an L2 transform pipeline. This table is populated by transform pipeline and has capability to re-run in addition to providing basic audit logging capability and data lineage with ingested and curated1 data.
@@ -242,3 +252,5 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
+
+***
