@@ -86,8 +86,8 @@ Typical business rules for L1 Transformations:
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |L1TransformID|S|System generated running number that identifies a Level 1 Transform configuration|||
 |IngestID|U|Ingestion workload for which this transformation applies to. An Ingestion workload can be transformed in more than one way.|||
-|NotebookPath|U|Folder path where the transform notebook is located in Databricks workspace||Shared/Common/C1|
-|NotebookName|U|Name of the Databricks transform notebook||C1Transform-Generic|
+|ComputePath|U|Folder path where the transform compute is located. For instance, the folder where the Spark notebook is located in workspace||Shared/Common/C1|
+|ComputeName|U|Name of the transform compute. For instance, the name of the Spark notebook or Stored Procedure that does the transform||C1Transform-Generic|
 |InputRawFileSystem|U|File system/container where the raw files are located||raw|
 |InputRawFileFolder|U|Folder where the raw files are located||erp/gl/YYYY/MM|
 |InputRawFile|U|Raw file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
@@ -174,8 +174,8 @@ Typical L2 Transformations:
 |L2TransformID|U|System generated sequence number to identify a Level 2 Transform configuration|||
 |IngestID|U|Ingestion workload for which this transformation applies to. An Ingestion workload can be transformed in more than one way.|||
 |L1TransformID|U|Level 1 transformation id for which this transformation applies to. A Level 1 transformation can be transformed in more than one way.|||
-|NotebookPath|U|Folder path where the transform notebook is located in Databricks workspace||Shared/Common/C2|
-|NotebookName|U|Name of the Databricks transform notebook|C2Transform-FromDWH-ToC2-Generic|
+|ComputePath|U|Folder path where the transform compute is located. For instance, the folder where the Spark notebook is located in workspace||Shared/Common/C2|
+|ComputeName|U|Name of the transform compute. For instance, the name of the Spark notebook or Stored Procedure that does the transform||C2Transform-FromDWH-ToC2-Generic|
 |InputType|U|Type of data source for this transformation. Allowed values - Raw, Curated, Datawarehouse||
 |InputFileSystem|U|File system/container of input file. The input file could be in raw zone, trusted zone or curated  zone||trusted|
 |InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
