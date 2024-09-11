@@ -141,7 +141,9 @@ L1TransformInstance table records the execution of each run of an L1 transform p
 |OutputDWTable|S|DWH table that stores the transformed data||FIN.GL|
 |OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error and errorifexists|append|append|
 |IngestCount|S|Total number of records extracted from data source|||
-|L1TransformCount|S|Total Number of records after transformation|||
+|L1TransformInsertCount|S|Total Number of records inserted by the transformation|||
+|L1TransformUpdateCount|S|Total Number of records updated by the transformation|||
+|L1TransformDeleteCount|S|Total Number of records deleted by the transformation|||
 |L1TransformStartTimestamp|S|Timestamp when the transform started|||
 |L1TransformEndTimestamp|S|Timestamp when the transformed finished - successful or otherwise|||
 |L1TransformStatus|S|Status of transformation. Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
@@ -238,7 +240,9 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |OutputDWTable|S|DWH table that stores the transformed data||FIN.GLSnapshot|
 |OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error and errorifexists|append|append|
 |InputCount|S|Number of input records|||
-|L2TransformCount|S|Number of transformed records|||
+|L2TransformInsertCount|S|Total Number of records inserted by the transformation|||
+|L2TransformUpdateCount|S|Total Number of records updated by the transformation|||
+|L2TransformDeleteCount|S|Total Number of records deleted by the transformation|||
 |L2TransformStartTimestamp|S|Timestamp when the transformation started|||
 |L2TransformEndTimestamp|S|Timestamp when the transformation completed successful or otherwise|||
 |L2TransformStatus|S|Status of transformation. Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
