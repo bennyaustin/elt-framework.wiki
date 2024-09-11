@@ -2,16 +2,13 @@
 A typical Azure Modern Data Platform implementation as shown below which will be used to explain the basic concepts of the ELT Framework.
 ![Azure Modern Data Platform](https://github.com/bennyaustin/elt-framework/blob/main/pictures/Azure%20Modern%20Data%20Platform.png)
 
-# The concept of Definition and Instance
-* The ELT framework has the concept of **definition** for any one-time metadata configuration. For instance, IngestDefinition defines the metadata configuration for Ingestion. Likewise L1TransformDefinition and L2TransformDefinition defines the configuration for Level 1 and Level 2 Transformation.
-* Each execution of a definition creates an **Instance**. The instance is used for tracking, audit, data lineage and re-runs. For instance an execution of IngestionDefinition creates a IngestInstance. Likewise an execution of L1TransformDefinition and L2TransformDefinition creates an L1TransformInstance and L2TransformInstance respectively.
+# Definition and Instance concepts
+**Definition:** In the ELT framework, a definition refers to a one-time metadata configuration, such as IngestDefinition for ingestion, L1TransformDefinition for Level 1 transformation, and L2TransformDefinition for Level 2 transformation. 
+
+**Instance:** Each execution of a definition generates an instance (e.g., IngestInstance, L1TransformInstance, L2TransformInstance) used for tracking, auditing, data lineage, and re-runs.
 
 # Ingest Definition
-IngestDefinition defines all the configuration required to load data from source systems into Raw/Landing zone of Datalake. The source systems either be on cloud, on-premises or manually uploaded (like data purchased from 3rd party). The source systems could be databases, flat files, REST APIs, XML/FetchXML, JSON, pretty much any batch data source.
-Data from source systems first drops in the Landing/Raw zone. The raw zone could be Azure Data Lake Gen2 Storage (ADLS). Here the data is stored in same granularity and format as it was received from the source system. Once data lands in this zone, it serves as cost effective storage and helps processing pipelines without hitting the source system directly. This is especially useful for instances like re-runs after failure, source system was decommissioned, uncoupling transformations from ingestion. The folders in raw zone are usually partitioned in Source/Entity/Year/Month/Day format. The file formats will be preserved if data is extracted from API’s (usually JSON or XML) and external files. For data extracted from enterprise and cloud databases, the files will be stored in parquet format where possible. From here, the raw data can be transformed in more than one way for downstream consumption. Machine Learning (ML) workloads source their data from raw zone. Azure Data Lake Storage supports 
-* Role-based access control (RBAC) based on your AD groups.
-* Life cycle management for cost control by defining rules to move less frequently used files to cooler tiers (cost optimization)
-* Event based Triggers. This means pipelines can be triggered as soon as an external file is available instead of polling or time base trigger. 
+**IngestDefinition** configures data loading from various source systems into the Raw/Landing zone of a Datalake. Sources can be cloud-based, on-premises, or manually uploaded (e.g., third-party data) and include databases, flat files, REST APIs, XML/FetchXML, JSON, and other batch data sources. Data first lands in the Raw zone, such as Azure Data Lake Gen2 Storage (ADLS), maintaining its original granularity and format. This zone serves as cost-effective storage, aiding processing pipelines without directly accessing the source system, which is useful for re-runs, decommissioned sources, and separating transformations from ingestion. Folders in the Raw zone are typically partitioned by Source/Entity/Year/Month/Day. File formats from APIs and external files are preserved (e.g., JSON, XML), while data from databases is stored in parquet format when possible. Raw data can then be transformed for downstream use, including Machine Learning (ML) workloads. 
 ![Ingest Definition](https://github.com/bennyaustin/elt-framework/blob/main/pictures/Azure%20Modern%20Data%20Platform%20-%20Ingest%20Definition.png)
 
 ## Source System
