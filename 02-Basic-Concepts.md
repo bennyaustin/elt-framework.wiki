@@ -29,18 +29,18 @@ An execution of Ingestion Pipeline using the Ingest Definition will create a Ing
 * Lineage data points
 
 # L1 Transform Definition
-Once the data is ingested, it is available in Raw zone of data lake. From the raw zone, the data can be transformed in more than one way using compute like Databricks notebooks. The result of the transformation can be stored in Trusted zone. The Level 1 TransformDefinition, defines the input path from Raw Zone, the Destination path in Trusted Zone, the destination in DW (if applicable) and the notebook used in the transformation.
-Trusted/Structured zone of the data lake is where the data from raw zone is enriched by the processing pipelines. This layer could also be Delta Lake. The granularity of the data is still maintained the same as their corresponding source in this zone. Data is stored in parquet format in this zone. Some examples of data enrichment are:
-* De-duplication.
-* Removing leading and trailing spaces from strings.
-* Merge/Upserts of existing data with newer version.
-* Converting UTC dates to local time zone.
-* Standardizing of timestamp formats for e.g. conversion of Julian dates
-* Flattening of JSON and XML files.
-* Adding headers to files with no headers.
-* English translation of column names for instance SAP column names are usually in German.
-* Removing system columns from source data
-* SCD patterns.
+Once ingested, data is available in the Raw zone of the data lake. From there, it can be transformed using compute resources like Databricks notebooks, with results stored in the Trusted zone. The Level 1 TransformDefinition specifies the input path from the Raw Zone, the destination path in the Trusted Zone, the destination in DW (if applicable), and the transformation notebook used. The Trusted/Structured zone enriches data from the Raw zone, maintaining the same granularity and storing it in parquet format. This layer can also be Delta Lake. Examples of data enrichment include:
+
+- De-duplication
+- Removing leading/trailing spaces from strings
+- Merging/upserting existing data with newer versions
+- Converting UTC dates to local time zones
+- Standardizing timestamp formats (e.g., Julian dates)
+- Flattening JSON and XML files
+- Adding headers to files without headers
+- Translating column names to English (e.g., SAP columns in German)
+- Removing system columns from source data
+- Implementing SCD patterns
 
 ![L1 Transform Definition](https://github.com/bennyaustin/elt-framework/blob/main/pictures/Azure%20Modern%20Data%20Platform%20-%20L1%20Transform%20Definition.png)
 
