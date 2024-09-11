@@ -18,12 +18,13 @@ The framework includes several reusable artifacts such as data source-specific D
 For extensive documentation, visit our **[Wiki](https://github.com/bennyaustin/elt-framework/wiki)**
 
 ## Implementation References
-* **[Microsoft Fabric dataplatform using ELT Framework](https://github.com/bennyaustin/fabric-dataplatform)** 
+* **[Microsoft Fabric data platform using ELT Framework](https://github.com/bennyaustin/fabric-dataplatform)** 
 * **[Azure Databricks data platform using ELT Framework](https://github.com/bennyaustin/synapse-dataplatform)**
 * **[Azure Synapse data platform using ELT Framework](https://github.com/bennyaustin/synapse-dataplatform)**
-# What ELT Framework is not ? 
+
+## What ELT Framework is not? 
 This framework is NOT a
 * rules engine
 * code generator
-* Does not cater for streaming sources.
+* Does not support streaming sources.
 
