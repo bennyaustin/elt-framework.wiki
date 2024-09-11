@@ -10,7 +10,7 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | Backend                   |U|Repository Type of data source||  On-Premise SQL/Oracle/HTTP API/Drop File|
 | DataFormat                |U|Format in which data is available from data source||Table/View/CSV/JSON/OpenHub/Stored Procedure|
 | EntityName                |U|Base Table/View/API End Point||Finance.GL or API End Point|
-| DeltaName                 |U| Column of Entity that will be used as delta/watermark column. Set to NULL if table needs to be fully ingested every time. This column can be timestamp or running number column||LAST_UPDATED|
+| WatermarkColName          |U|Column of Entity that will be used as delta/watermark column. Set to NULL if table needs to be fully ingested every time. This column can be timestamp or running number column||LAST_UPDATED|
 | DeltaFormat                 |U|Format string to format the DeltaDate/DeltaNumber in the generated query WHERE clause. See https://docs.microsoft.com/en-us/sql/t-sql/functions/format-transact-sql for format patterns. Set to NULL to use the default format||dd MMM yyyy HH:mm|
 | LastDeltaDate             |S/U|The last delta timestamp as updated by the pipeline after successful run. For the first time run, this value must be set by user to an appropriate value such as today or earliest available timestamp. Only applicable if DeltaName is set.||Today|
 | LastDeltaNumber           |S/U|Running Number of Entity that will be used as delta/watermark column. Set to NULL if table needs to be fully ingested every time or if the delta column is not a running number||OHREQUID|
@@ -104,7 +104,7 @@ Typical business rules for L1 Transformations:
 |OutputDWTable|U|DWH table that stores the transformed data||FIN.GL|
 |OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite, ignore, error or errorifexists. "overwrite" – truncates all existing records from table before inserting new records. Use this if every load is a drop and full reload. "append" – keeps existing records, and inserts/updates new records into the table. Use this for delta loads. "ignore" – skips the insert/update if the data already exists in table. "error" or "errorifexists" – throws an exception if data already exists|append||
 |MaxRetries|U|Maximum number of times a failed transform will try to re-run before it gives up.|3||
-|DeltaName|U|Delta column name, same value as the ingest record DeltaName||last_updated|
+|WatermarkColName|U|Delta column name, same value as the ingest record WatermarkColName||last_updated|
 |ActiveFlag|U|Flag(1/0) to activate/deactivate the transform. Active=1|||
 |CreatedBy|S|User who created this record|LoginID||
 |CreatedTimestamp|S|Timestamp of record creation|Now||
@@ -181,7 +181,7 @@ Typical L2 Transformations:
 |InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
 |InputFileHeaderFlag|U|Flag (1/0) to indicate if the input file has a header. Header=1, No Header=0||1|
 |InputDWTable|U|Input DWHTable||FIN.GL|
-|DeltaName|U|High watermark timestamp column name for input DWH table||LAST_UPDATED|
+|WatermarkColName|U|High watermark timestamp column name for input DWH table||LAST_UPDATED|
 |LastDeltaDate|U|High watermark value for delta column||Today|
 |LastDeltaNumber|U||||High watermark running number column name for input DWH table||
 |MaxIntervalMinutes|U|Maximum time range in minutes for which data is extracted. The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes). If not specified the date range for extract is between LastDeltaDate and Now||*1 Day =1440 minutes,Daily Extract *1440/24= Hourly extract|
