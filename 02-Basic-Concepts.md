@@ -29,7 +29,7 @@ An execution of Ingestion Pipeline using the Ingest Definition will create a Ing
 * Lineage data points
 
 # L1 Transform Definition
-Once ingested, data is available in the Raw zone of the data lake. From there, it can be transformed using compute resources like Databricks notebooks, with results stored in the Trusted zone. The Level 1 TransformDefinition specifies the input path from the Raw Zone, the destination path in the Trusted Zone, the destination in DW (if applicable), and the transformation notebook used. The Trusted/Structured zone enriches data from the Raw zone, maintaining the same granularity and storing it in parquet format. This layer can also be Delta Lake. Examples of data enrichment include:
+Once ingested, data is available in the Raw zone of the data lake. From there, it can be transformed using compute resources like Spark notebooks, with results stored in the Trusted zone. The Level 1 TransformDefinition specifies the input path from the Raw Zone, the destination path in the Trusted Zone, the destination in DW (if applicable), and the transformation notebook used. The Trusted/Structured zone enriches data from the Raw zone, maintaining the same granularity and storing it in parquet format. This layer can also be Delta Lake. Examples of data enrichment include:
 
 - De-duplication
 - Removing leading/trailing spaces from strings
@@ -55,7 +55,7 @@ An execution of L1Transformation Pipeline using the L1TransformDefinition will c
 * Lineage data points
 
 # L2 Transform Definition
-Level 2 transformation is where data loses it granularity through application of specific business rules. L2 Transformations can be defined to use the source as either Raw Zone or Trusted Zone or a table in DW. Typical transformations in this layer are:
+Level 2 transformation is where granularity of data changes through application of specific business rules. L2 Transformations can be defined to use the source as either Raw Zone or Trusted Zone or a table in DW. Typical transformations in this layer are:
 * Aggregation
 * Pivot/Un-Pivot
 * Redaction
