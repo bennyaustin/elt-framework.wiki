@@ -186,25 +186,25 @@ Typical L2 Transformations:
 |InputFileSystem|U|File system/container of input file. <br>The input file could be in bronze layer, trusted zone or curated  zone||trusted|
 |InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
 |InputFile|U|Input file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
-|InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
-|InputFileHeaderFlag|U|Flag (1/0) to indicate if the input file has a header. Header=1, No Header=0||1|
+|InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. <br>Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|U|Flag (1/0) to indicate if the input file has a header.<br> Header=1, No Header=0||1|
 |InputDWTable|U|Input DWHTable||FIN.GL|
 |WatermarkColName|U|High watermark timestamp column name for input DWH table||LAST_UPDATED|
 |LastDeltaDate|U|High watermark value for delta column||Today|
 |LastDeltaNumber|U||||High watermark running number column name for input DWH table||
-|MaxIntervalMinutes|U|Maximum time range in minutes for which data is extracted. The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes). If not specified the date range for extract is between LastDeltaDate and Now||*1 Day =1440 minutes,Daily Extract *1440/24= Hourly extract|
-|MaxIntervalNumber|U|Maximum number range for which data is extracted. The data is extracted from source for the range from LastDeltaNumber to (LastDeltaNumber +MaxIntervalNumber). If not specified the number range for extract is between LastDeltaNumber and current|||
+|MaxIntervalMinutes|U|Maximum time range in minutes for which data is extracted.<br> The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes).<br> If not specified the date range for extract is between LastDeltaDate and Now||*1 Day =1440 minutes,Daily Extract *1440/24= Hourly extract|
+|MaxIntervalNumber|U|Maximum number range for which data is extracted.<br> The data is extracted from source for the range from LastDeltaNumber to (LastDeltaNumber +MaxIntervalNumber). <br>If not specified the number range for extract is between LastDeltaNumber and current|||
 |MaxRetries|U|Maximum number of times a failed transformation will try to re-run before it gives up.||3||
 |OutputL2CurateFileSystem|U|File system/container where the transformed files will be written||curated|
 |OutputL2CuratedFolder|U|Folder where the transformed files will be written||erp/gl-snapshot/2020/11|
 |OutputL2CuratedFile|U|Transformed file name||erp_glsnapshot_202011.parquet|
-|OutputL2CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL2CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
 |OutputL2CuratedFileFormat|U|Type of transformed file||Parquet/ORC/CSV|
-|OutputL2CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
+|OutputL2CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file.<br> Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
 |OutputDWStagingTable|U|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
-|LookupColumns|U|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|LookupColumns|U|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
 |OutputDWTable|U|DWH table that stores the transformed data||FIN.GL_Snapshot|
-|OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error or errorifexists|append|append|
+|OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table.<br> Valid values are append, overwrite,ignore,error or errorifexists|append|append|
 |ActiveFlag|U|Flag(1/0) to activate/deactivate the transform. Active=1|||
 |CreatedBy|S|User who created this record|LoginID||
 |CreatedTimestamp|S|Timestamp of record creation|Now||
@@ -216,7 +216,7 @@ Typical L2 Transformations:
 # 6. L2TransformInstance
 L2TransformInstance table records the execution of each run of an L2 transform pipeline. This table is populated by transform pipeline and has capability to re-run in addition to providing basic audit logging capability and data lineage with ingested and curated1 data.
 
-| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+| **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |L2TransformInstanceID|S|System generated running number to identify an execution of Level 2 Transform|||
 |L2TransformID|S|Level 2 Transformation definition ID|||
@@ -224,40 +224,40 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |L1TransformID|S|Level 1 Transformation definition ID|||
 |NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||C2Transform-FromDWH-ToC2-Generic|
 |NotebookName|S|Name of the Databricks transform notebook||Shared/Common/C2|
-|InputFileSystem|S|File system/container where the input files are located. The input files could be located anywhere in the data lake - bronze layer, curated 1 zone, curated 2 zone||trusted|
+|InputFileSystem|S|File system/container where the input files are located.<br> The input files could be located anywhere in the data lake - bronze layer, curated 1 zone, curated 2 zone||trusted|
 |InputFileFolder|S|Folder where the input files are located||erp/gl/2020/11|
-|InputFile|S|Raw file name||erp_gl_20201105_00_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
-|InputFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
-|InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header. Header=1, No Header=0||1|
+|InputFile|S|Raw file name||erp_gl_20201105_00_<br>b20469a3-d31e-<br>4276-8677-9e6f6279660a<br>.parquet|
+|InputFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header.<br> Header=1, No Header=0||1|
 |InputDWTable|S|Name of DWH table is the input data is coming from DWH||FIN.GL|
-|DeltaName|S|High watermark column of DWH table. This could be a timestamp or running number field. If blank all records from InputDWTable is considered for transformation|||
+|DeltaName|S|High watermark column of DWH table. <br>This could be a timestamp or running number field.<br> If blank all records from InputDWTable is considered for transformation|||
 |DataFromTimestamp|S|From Timestamp of input data from DWH if DeltaName is a timestamp column|||
 |DataToTimestamp|S|To Timestamp of input data from DWH if DeltaName is a timestamp column|||
 |DataFromNumber|S|From Running Number of input data from DWH if DeltaName is a running number column|||
 |DataToNumber|S|To Running Number of input data from DWH if DeltaName is a running number column|||
 |OutputL2CurateFileSystem|S|File system/container where the transformed files are written||curated|
 |OutputL2CuratedFolder|S|Folder where the transformed files are written||erp/gl-snapshot/2020/11|
-|OutputL2CuratedFile|S|Transformed file name||gl_snapshot_202011.parquet|
-|OutputL2CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL2CuratedFile|S|Transformed file name||snapshot_202011<br>.parquet|
+|OutputL2CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
 |OutputL2CuratedFileFormat|S|Format of the transformed file||parquet\|csv\|orc|
-|OutputL2CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
+|OutputL2CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file.<br> Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
 |OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
-|LookupColumns|S|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|LookupColumns|S|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
 |OutputDWTable|S|DWH table that stores the transformed data||FIN.GLSnapshot|
-|OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error and errorifexists|append|append|
+|OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. <br>Valid values are append, overwrite,ignore,error and errorifexists|append|append|
 |InputCount|S|Number of input records|||
 |L2TransformInsertCount|S|Total Number of records inserted by the transformation|||
 |L2TransformUpdateCount|S|Total Number of records updated by the transformation|||
 |L2TransformDeleteCount|S|Total Number of records deleted by the transformation|||
 |L2TransformStartTimestamp|S|Timestamp when the transformation started|||
 |L2TransformEndTimestamp|S|Timestamp when the transformation completed successful or otherwise|||
-|L2TransformStatus|S|Status of transformation. Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
-|RetryCount|S|Count of retries attempted on a failed transform. If the the count reaches MaxRetries, the transform will not attempt to retry. The count is reset after a successful run.|||
-|ActiveFlag|S|Flag (1/0) to indicate whether the transform instance is active or not. Flag set to active by default and will be reset after a successful run. A failed run will set the ActiveFlag until MaxRetries is reached||1|
-|ReRunL2TransformFlag|S/U|Flag (1/0) to rerun a transform. By default the flag is set to 0 after successful run. It has to be manually set for a re-run||0|
-|IngestADFPipelineRunID|S|GUID of the ADF Ingestion pipeline that created this record||31f5db5f-0b7d-469e-9e7b-6398231eadea|
+|L2TransformStatus|S|Status of transformation.<br> Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
+|RetryCount|S|Count of retries attempted on a failed transform. <br>If the the count reaches MaxRetries, the transform will not attempt to retry. The count is reset after a successful run.|||
+|ActiveFlag|S|Flag (1/0) to indicate whether the transform instance is active or not. <br>Flag set to active by default and will be reset after a successful run.<br>A failed run will set the ActiveFlag until MaxRetries is reached||1|
+|ReRunL2TransformFlag|S/U|Flag (1/0) to rerun a transform. <br>By default the flag is set to 0 after successful run. <br>It has to be manually set for a re-run||0|
+|IngestADFPipelineRunID|S|GUID of the Ingestion pipeline that created this record||31f5db5f-0b7d-<br>469e-9e7b<br>-6398231eadea|
 |L1TransformADFPipelineRunID|S|GUID of Level 1 Transformation Pipeline if available|||
-|L2TransformADFPipelineRunID|S|GUID of this transformation pipeline||357FCF99-8155-4A6F-BF86-DBB6F3528710|
+|L2TransformADFPipelineRunID|S|GUID of this transformation pipeline||357FCF99-8155<br>-4A6F-BF86<br>-DBB6F3528710|
 |CreatedBy|S|User who created this record|LoginID||
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
