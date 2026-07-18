@@ -223,9 +223,9 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |IngestID|S|Ingest Definition ID|||
 |L1TransformID|S|Level 1 Transformation definition ID|||
 |NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||L2Transform-Generic|
-|NotebookName|S|Name of the Databricks transform notebook||Shared/Common/C2|
+|NotebookName|S|Name of the Databricks transform notebook||Shared/Common|
 |InputFileSystem|S|File system/container where the input files are located.<br> The input files could be located anywhere in the data lake - bronze layer, silver layer, gold layer||silver|
-|InputFileFolder|S|Folder where the input files are located||erp/gl/2020/11|
+|InputFileFolder|S|Folder where the input files are located||erp/gl/2020<br>/11|
 |InputFile|S|Raw file name||gl_20201105_00_<br>b20469a3-d31e-<br>4276-8677-9e6f6279660a<br>.parquet|
 |InputFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
 |InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header.<br> Header=1, No Header=0||1|
@@ -236,13 +236,13 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |DataFromNumber|S|From Running Number of input data from DWH if DeltaName is a running number column|||
 |DataToNumber|S|To Running Number of input data from DWH if DeltaName is a running number column|||
 |OutputL2CurateFileSystem|S|File system/container where the transformed files are written||curated|
-|OutputL2CuratedFolder|S|Folder where the transformed files are written||erp/gl-snapshot/2020/11|
+|OutputL2CuratedFolder|S|Folder where the transformed files are written||erp/gl-snapshot<br>/2020/11|
 |OutputL2CuratedFile|S|Transformed file name||snapshot_202011<br>.parquet|
 |OutputL2CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
-|OutputL2CuratedFileFormat|S|Format of the transformed file||parquet\|csv\|orc|
+|OutputL2CuratedFileFormat|S|Format of the transformed file||parquet<br>\|csv<br>\|orc|
 |OutputL2CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file.<br> Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
 |OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
-|LookupColumns|S|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|LookupColumns|S|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code<br>\|start_date|
 |OutputDWTable|S|DWH table that stores the transformed data||FIN.GLSnapshot|
 |OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. <br>Valid values are append, overwrite,ignore,error and errorifexists|append|append|
 |InputCount|S|Number of input records|||
