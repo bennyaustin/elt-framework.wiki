@@ -183,7 +183,7 @@ Typical L2 Transformations:
 |ComputePath|U|Folder path where the transform compute is located. <br>For instance, if using Databricks the folder where the Spark notebook is located in workspace|||
 |ComputeName|U|Name of the transform compute.<br> For instance, the name of the Spark notebook or Stored Procedure that does the transform||L2Transform-Generic|
 |InputType|U|Type of data source for this transformation. <br>Allowed values - Raw (for bronze), Curated (for silver), Datawarehouse (for gold)||
-|InputFileSystem|U|File system/container of input file. <br>The input file could be in bronze layer, trusted zone or curated  zone||trusted|
+|InputFileSystem|U|File system/container of input file. <br>The input file could be in bronze layer, trusted zone or curated  zone||silver|
 |InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
 |InputFile|U|Input file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
 |InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. <br>Not applicable for JSON, Parquet, ORC, XML files||\||
@@ -192,17 +192,17 @@ Typical L2 Transformations:
 |WatermarkColName|U|High watermark timestamp column name for input DWH table||LAST_UPDATED|
 |LastDeltaDate|U|High watermark value for delta column||Today|
 |LastDeltaNumber|U||||High watermark running number column name for input DWH table||
-|MaxIntervalMinutes|U|Maximum time range in minutes for which data is extracted.<br> The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes).<br> If not specified the date range for extract is between LastDeltaDate and Now||*1 Day =1440 minutes,Daily Extract *1440/24= Hourly extract|
+|MaxIntervalMinutes|U|Maximum time range in minutes for which data is extracted.<br> The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes).<br> If not specified the date range for extract is between LastDeltaDate and Now||Daily =1440 minutes<br>Hourly =1440/24 minutes|
 |MaxIntervalNumber|U|Maximum number range for which data is extracted.<br> The data is extracted from source for the range from LastDeltaNumber to (LastDeltaNumber +MaxIntervalNumber). <br>If not specified the number range for extract is between LastDeltaNumber and current|||
 |MaxRetries|U|Maximum number of times a failed transformation will try to re-run before it gives up.||3||
 |OutputL2CurateFileSystem|U|File system/container where the transformed files will be written||curated|
 |OutputL2CuratedFolder|U|Folder where the transformed files will be written||erp/gl-snapshot/2020/11|
-|OutputL2CuratedFile|U|Transformed file name||erp_glsnapshot_202011.parquet|
+|OutputL2CuratedFile|U|Transformed file name||erp_glsnapshot_202011<br>.parquet|
 |OutputL2CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
 |OutputL2CuratedFileFormat|U|Type of transformed file||Parquet/ORC/CSV|
 |OutputL2CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file.<br> Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
 |OutputDWStagingTable|U|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
-|LookupColumns|U|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|LookupColumns|U|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code<br>\|start_date|
 |OutputDWTable|U|DWH table that stores the transformed data||FIN.GL_Snapshot|
 |OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table.<br> Valid values are append, overwrite,ignore,error or errorifexists|append|append|
 |ActiveFlag|U|Flag(1/0) to activate/deactivate the transform. Active=1|||
@@ -222,11 +222,11 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |L2TransformID|S|Level 2 Transformation definition ID|||
 |IngestID|S|Ingest Definition ID|||
 |L1TransformID|S|Level 1 Transformation definition ID|||
-|NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||C2Transform-FromDWH-ToC2-Generic|
+|NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||L2Transform-Generic|
 |NotebookName|S|Name of the Databricks transform notebook||Shared/Common/C2|
-|InputFileSystem|S|File system/container where the input files are located.<br> The input files could be located anywhere in the data lake - bronze layer, curated 1 zone, curated 2 zone||trusted|
+|InputFileSystem|S|File system/container where the input files are located.<br> The input files could be located anywhere in the data lake - bronze layer, silver layer, gold layer||silver|
 |InputFileFolder|S|Folder where the input files are located||erp/gl/2020/11|
-|InputFile|S|Raw file name||erp_gl_20201105_00_<br>b20469a3-d31e-<br>4276-8677-9e6f6279660a<br>.parquet|
+|InputFile|S|Raw file name||gl_20201105_00_<br>b20469a3-d31e-<br>4276-8677-9e6f6279660a<br>.parquet|
 |InputFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
 |InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header.<br> Header=1, No Header=0||1|
 |InputDWTable|S|Name of DWH table is the input data is coming from DWH||FIN.GL|
