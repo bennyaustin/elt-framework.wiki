@@ -25,7 +25,7 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | SourceStructure           |U|Azure Data Factory parameter to define exactly what columns to pull from an ADF dataset if you don't want to extract all columns from an entity. Specified as a JSON array as per ADF documentation for alternate schema mapping https://docs.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping||[<br>{"name":"column1_name",<br>"type":"column1_datatype"},<br><br>{"name":"column2_name",<br>"type":"column2_type"}<br>]|
 | DestinationRawFileSystem  |U|File System/Container where the ingested data is uploaded as files in raw zone of data lake             ||raw|
 | DestinationRawFolder      |U|Folder where the ingested data is uploaded as files in raw zone of data lake             ||erp/gl/YYYY/MM|
-| DestinationRawFile        |U|Name of ingested file in raw zone||gl_YYYYMMDD_HH_GUID.parquet|
+| DestinationRawFile        |U|Name of ingested file in raw zone||gl_YYYYMMDD_HH_GUID<br>.parquet|
 | DestinationRawTable        |U|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WWI.SalesOrders|
 | RunSequence               |U|User supplied value that determines the sequence in which the pipelines will be run within a SourceSystemName. If none specified the default value will push this workload to back of queue|100|1|
 | MaxRetries                |U|Maximum number of times a failed pipeline will try to re-run before it gives up.          ||3||
