@@ -185,7 +185,7 @@ Typical L2 Transformations:
 |InputType|U|Type of data source for this transformation. <br>Allowed values - Raw (for bronze), Curated (for silver), Datawarehouse (for gold)||
 |InputFileSystem|U|File system/container of input file. <br>The input file could be in bronze layer, trusted zone or curated  zone||silver|
 |InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
-|InputFile|U|Input file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
+|InputFile|U|Input file name||gl_YYYYMMDD_HH_GUID<br>.parquet|
 |InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. <br>Not applicable for JSON, Parquet, ORC, XML files||\||
 |InputFileHeaderFlag|U|Flag (1/0) to indicate if the input file has a header.<br> Header=1, No Header=0||1|
 |InputDWTable|U|Input DWHTable||FIN.GL|
