@@ -126,8 +126,8 @@ L1TransformInstance table records the execution of each run of an L1 transform p
 |L1TransformID|S|Level 1 Transformation definition ID|||
 |IngestInstanceID|S|Ingest Instance that created this transformation record|||
 |IngestID|S|Ingest Definition ID|||
-|NotebookName|S|Name of the Spark transform notebook||C1Transform-Generic|
-|NotebookPath|S|Folder path where the transform notebook is located,<br>if using a Databricks workspace||Shared/Common/C1|
+|NotebookName|S|Name of the Spark transform notebook||L1Transform-Generic|
+|NotebookPath|S|Folder path where the transform notebook is located,<br>if using a Databricks workspace|||
 |InputRawFileSystem|S|File system/container where the raw files are located||raw|
 |InputRawFileFolder|S|Folder where the raw files are located||erp/gl/2020/11|
 |InputRawFile|S|Raw file name||gl_20201104_07<br>_b20469a3-d31e-<br>4276-8677-9e6f6279660a<br>.parquet|
