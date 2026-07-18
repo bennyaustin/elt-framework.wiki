@@ -241,7 +241,7 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |OutputL2CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
 |OutputL2CuratedFileFormat|S|Format of the transformed file||parquet<br>\|csv<br>\|orc|
 |OutputL2CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file.<br> Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
-|OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GLSnapshot|
+|OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GL|
 |LookupColumns|S|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code<br>\|gl_code<br>\|start_date|
 |OutputDWTable|S|DWH table that stores the transformed data||FIN.GLSnapshot|
 |OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. <br>Valid values are append, overwrite,ignore,error and errorifexists|append|append|
