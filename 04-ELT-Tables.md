@@ -54,6 +54,7 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 |DestinationRawFileSystem|S|File System/Container where the ingested data is uploaded as files in raw zone of data lake||	raw|
 |DestinationRawFolder|S|Folder where the ingested data is uploaded as files in raw zone of data lake||erp/budget/2020/11|
 |DestinationRawFile|S|Name of ingested file in raw zone||erp_budget_20201105_10_617776a4-e8cf-4b59-a5e5-da772f7283fa.parquet|
+|DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WideWorldImporters-mirror.Sales.Orders|
 |DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05 11:59:56.0000000|
 |DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05 12:22:36.0000000|
 |DataFromNumber|S|First running number of data that was ingested||93830|
