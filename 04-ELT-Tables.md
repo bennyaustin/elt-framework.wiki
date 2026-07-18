@@ -53,7 +53,7 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 |SourceFileDropFile|S|External data file name||budget_20190913.csv|
 |DestinationRawFileSystem|S|File System/Container where the <br>ingested data is uploaded as files in raw zone of data lake||raw|
 |DestinationRawFolder|S|Folder where the ingested data <br>is uploaded as files in raw zone of data lake||erp/budget/2020/11|
-|DestinationRawFile|S|Name of ingested file in raw zone||budget_20201105_10_<br>617776a4-<br>e8cf-4b59-<br>a5e5-<br>da772f7283fa.parquet|
+|DestinationRawFile|S|Name of ingested file in raw zone||budget_20201105_10_<br>617776a4-<br>e8cf-4b59-<br>a5e5-<br>da772f7283fa<br>.parquet|
 |DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, <br>using the format SchemaName.TableName||WWI.SalesOrders|
 |DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05<br>11:59:56.0000000|
 |DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05<br>12:22:36.0000000|
