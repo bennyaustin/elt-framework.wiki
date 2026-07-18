@@ -81,32 +81,33 @@ Typical business rules for L1 Transformations:
 - De-duplication.
 - Data Cleansing.
 - Upserts.
-- Adding new attributes like Ring Fence data points.
-- Adding Audit data points
+- Adding new data points.
+- Adding Audit data points.
 
-| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+| **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |L1TransformID|S|System generated running number that identifies a Level 1 Transform configuration|||
-|IngestID|U|Ingestion workload for which this transformation applies to. An Ingestion workload can be transformed in more than one way.|||
-|ComputePath|U|Folder path where the transform compute is located. For instance, the folder where the Spark notebook is located in workspace||Shared/Common/C1|
-|ComputeName|U|Name of the transform compute. For instance, the name of the Spark notebook or Stored Procedure that does the transform||C1Transform-Generic|
+|IngestID|U|Ingestion workload for which this transformation applies to.<br>An Ingestion workload can be transformed in more than one way.|||
+|ComputePath|U|Folder path where the transform compute is located.<br>For instance, the folder where the Spark notebook is located in workspace||Shared/Common/C1|
+|ComputeName|U|Name of the transform compute.<br> For instance, the name of the Spark notebook <br>or Stored Procedure that does the transform||C1Transform-Generic|
 |InputRawFileSystem|U|File system/container where the raw files are located||raw|
 |InputRawFileFolder|U|Folder where the raw files are located||erp/gl/YYYY/MM|
-|InputRawFile|U|Raw file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
-|InputRawFileDelimiter|U|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
-|InputFileHeaderFlag|U|Flag (1/0) to indicate if the raw file has a header. Header=1, No Header=0||1|
+|InputRawFile|U|Raw file name||gl_YYYYMMDD_HH_GUID<br>.parquet|
+|InputRawFileDelimiter|U|Column Separator of raw file when the file is CSV, TXT or tab separated.<br>Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|U|Flag (1/0) to indicate if the raw file has a header.<br>Header=1, No Header=0||1|
+|InputRawTable|U|Raw table name using the format SchemaName.TableName||WWI.SalesOrders|
 |OutputL1CurateFileSystem|U|File system/container where the transformed files will be written||trusted|
 |OutputL1CuratedFolder|U|Folder where the transformed files will be written||erp/gl/YYYY/MM|
-|OutputL1CuratedFile|U|Transformed file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
-|OutputL1CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL1CuratedFile|U|Transformed file name||gl_YYYYMMDD_HH_GUID<br>.parquet|
+|OutputL1CuratedFileDelimiter|U|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br>Not applicable for JSON, Parquet, ORC, XML files||\||
 |OutputL1CuratedFileFormat|U|Type of transformed file||Parquet/ORC/CSV|
-|OutputL1CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
-|OutputDWStagingTable|U|Temporary DWH table that stages the transformed data for MERGE updates. This field must be populated if you want to use Upsert to guarantee unique keys (as defined by LookupColumns). Set this field to NULL if you want to Insert all new records without checking for uniqueness (which may cause duplicate records) ||STG.FIN_GL|
-|LookupColumns|U|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
-|OutputDWTable|U|DWH table that stores the transformed data||FIN.GL|
-|OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite, ignore, error or errorifexists. "overwrite" – truncates all existing records from table before inserting new records. Use this if every load is a drop and full reload. "append" – keeps existing records, and inserts/updates new records into the table. Use this for delta loads. "ignore" – skips the insert/update if the data already exists in table. "error" or "errorifexists" – throws an exception if data already exists|append||
-|MaxRetries|U|Maximum number of times a failed transform will try to re-run before it gives up.|3||
-|WatermarkColName|U|Delta column name, same value as the ingest record WatermarkColName||last_updated|
+|OutputL1CuratedFileWriteMode|U|Control field that determines how the transformed data is written to curated file.<br> Valid values are append, overwrite,ignore,error or errorifexists|overwrite|append|
+|OutputDWStagingTable|U|Temporary table that stages the transformed data for MERGE updates.<br>This field must be populated if you want to use Upsert to guarantee unique keys (as defined by LookupColumns). <br>Set this field to NULL if you want to Insert all new records without checking for uniqueness (which may cause duplicate records) ||STG.FIN_GL|
+|LookupColumns|U|Unique Key Columns that is required for MERGE updates.<br> If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_date|
+|OutputDWTable|U|Table that stores the transformed data||FIN.GL|
+|OutputDWTableWriteMode|U|Control field that determines how the transformed data is written to table.<br>Valid values are append, overwrite, ignore, error or errorifexists.<br> "overwrite" – truncates all existing records from table before inserting new records.<br> Use this if every load is a drop and full reload.<br> "append" – keeps existing records, and inserts/updates new records into the table.<br> Use this for delta loads.<br> "ignore" – skips the insert/update if the data already exists in table.<br> "error" or "errorifexists" – throws an exception if data already exists|append||
+|MaxRetries|U|Maximum number of times a failed transform will try to re-run<br> before it gives up.|3||
+|WatermarkColName|U|Delta column name, same value as the <br>ingest record WatermarkColName||last_updated|
 |ActiveFlag|U|Flag(1/0) to activate/deactivate the transform. Active=1|||
 |CreatedBy|S|User who created this record|LoginID||
 |CreatedTimestamp|S|Timestamp of record creation|Now||
