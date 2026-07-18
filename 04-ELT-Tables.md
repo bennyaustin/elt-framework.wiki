@@ -1,5 +1,5 @@
 # 1. IngestDefintition 
-IngestDefintition is a configuration table that specifies how the data is extracted from source systems to raw zone of data lake. Most of the columns in this table is populated by user supplied values usually through initialization scripts.
+IngestDefintition is a configuration table that specifies how the data is extracted from source systems to bronze layer of data lake. Most of the columns in this table is populated by user supplied values usually through initialization scripts.
 
 | **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
@@ -23,10 +23,10 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | SourceFileDelimiter       |U|Column separator if the external file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files|||,|
 | SourceFileHeaderFlag      |U|Flag (1/0) to indicate if the external file has a header. Header=1, No Header=0||1|
 | SourceStructure           |U|Azure Data Factory parameter to define exactly what columns to pull from an ADF dataset if you don't want to extract all columns from an entity. Specified as a JSON array as per ADF documentation for alternate schema mapping https://docs.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping||[<br>{"name":"column1_name",<br>"type":"column1_datatype"},<br><br>{"name":"column2_name",<br>"type":"column2_type"}<br>]|
-| DestinationRawFileSystem  |U|File System/Container where the ingested data is uploaded as files in raw zone of data lake             ||raw|
-| DestinationRawFolder      |U|Folder where the ingested data is uploaded as files in raw zone of data lake             ||erp/gl/YYYY/MM|
-| DestinationRawFile        |U|Name of ingested file in raw zone||gl_YYYYMMDD_HH_GUID<br>.parquet|
-| DestinationRawTable        |U|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WWI.SalesOrders|
+| DestinationRawFileSystem  |U|File System/Container where the ingested data is uploaded as files in bronze layer of data lake             ||raw|
+| DestinationRawFolder      |U|Folder where the ingested data is uploaded as files in bronze layer of data lake             ||erp/gl/YYYY/MM|
+| DestinationRawFile        |U|Name of ingested file in bronze layer||gl_YYYYMMDD_HH_GUID<br>.parquet|
+| DestinationRawTable        |U|Table name, if ingested into the bronze layer as a Delta Lake table, using the format SchemaName.TableName||WWI.SalesOrders|
 | RunSequence               |U|User supplied value that determines the sequence in which the pipelines will be run within a SourceSystemName. If none specified the default value will push this workload to back of queue|100|1|
 | MaxRetries                |U|Maximum number of times a failed pipeline will try to re-run before it gives up.          ||3||
 | ActiveFlag                |U|Flag to activate/deactivate the pipeline. Active=1, De-Active=0||1|
@@ -51,10 +51,10 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 |SourceFileDropFileSystem|S|File System/Container where the <br>external data files are uploaded in data lake||drop|
 |SourceFileDropFolder|S|Folder within the File System/Container where the <br>external data files are uploaded in data lake||budget/2020/11|
 |SourceFileDropFile|S|External data file name||budget_20190913.csv|
-|DestinationRawFileSystem|S|File System/Container where the <br>ingested data is uploaded as files in raw zone of data lake||raw|
-|DestinationRawFolder|S|Folder where the ingested data <br>is uploaded as files in raw zone of data lake||erp/budget/2020/11|
-|DestinationRawFile|S|Name of ingested file in raw zone||budget_20201105_10_<br>617776a4-<br>e8cf-4b59-<br>a5e5-<br>da772f7283fa<br>.parquet|
-|DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, <br>using the format SchemaName.TableName||WWI.SalesOrders|
+|DestinationRawFileSystem|S|File System/Container where the <br>ingested data is uploaded as files in bronze layer of data lake||raw|
+|DestinationRawFolder|S|Folder where the ingested data <br>is uploaded as files in bronze layer of data lake||erp/budget/2020/11|
+|DestinationRawFile|S|Name of ingested file in bronze layer||budget_20201105_10_<br>617776a4-<br>e8cf-4b59-<br>a5e5-<br>da772f7283fa<br>.parquet|
+|DestinationRawTable|S|Table name, if ingested into the bronze layer as a Delta Lake table, <br>using the format SchemaName.TableName||WWI.SalesOrders|
 |DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05<br>11:59:56.0000000|
 |DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05<br>12:22:36.0000000|
 |DataFromNumber|S|First running number of data that was ingested||93830|
@@ -75,7 +75,7 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 ***
 
 # 3. L1TransformDefinition
-Level 1 Transformation is application of business rules to raw data. L1TransformDefinition defines how transformation is configured to transform data from raw zone and write the output to Curated1 zone and DWH.
+Level 1 Transformation is application of business rules to raw data. L1TransformDefinition defines how transformation is configured to transform data from bronze/raw layer and write the output to silver layer.
 
 Typical business rules for L1 Transformations:
 - De-duplication.
@@ -166,7 +166,7 @@ L1TransformInstance table records the execution of each run of an L1 transform p
 ***
 
 # 5. L2TransformDefinition
-Level 2 Transformation is second level of transformation of data. L2TransformDefinition defines how transformation is configured to transform data from raw zone, curated1 zone and DWH and write the output to Curated2 zone and DWH.
+Level 2 Transformation is second level transformation of data. L2TransformDefinition defines how transformation is configured to transform data from bronze/silver layer to gold layer.
 
 Typical L2 Transformations:
 - Aggregation
@@ -175,15 +175,15 @@ Typical L2 Transformations:
 - Snapshots
 - Post processing
 
-| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+| **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |L2TransformID|U|System generated sequence number to identify a Level 2 Transform configuration|||
-|IngestID|U|Ingestion workload for which this transformation applies to. An Ingestion workload can be transformed in more than one way.|||
-|L1TransformID|U|Level 1 transformation id for which this transformation applies to. A Level 1 transformation can be transformed in more than one way.|||
-|ComputePath|U|Folder path where the transform compute is located. For instance, the folder where the Spark notebook is located in workspace||Shared/Common/C2|
-|ComputeName|U|Name of the transform compute. For instance, the name of the Spark notebook or Stored Procedure that does the transform||C2Transform-FromDWH-ToC2-Generic|
-|InputType|U|Type of data source for this transformation. Allowed values - Raw, Curated, Datawarehouse||
-|InputFileSystem|U|File system/container of input file. The input file could be in raw zone, trusted zone or curated  zone||trusted|
+|IngestID|U|Ingestion workload for which this transformation applies to.<br> An Ingestion workload can be transformed in more than one way.|||
+|L1TransformID|U|Level 1 transformation id for which this transformation applies to. <br>A Level 1 transformation can be transformed in more than one way.|||
+|ComputePath|U|Folder path where the transform compute is located. <br>For instance, if using Databricks the folder where the Spark notebook is located in workspace|||
+|ComputeName|U|Name of the transform compute.<br> For instance, the name of the Spark notebook or Stored Procedure that does the transform||L2Transform-Generic|
+|InputType|U|Type of data source for this transformation. <br>Allowed values - Raw (for bronze), Curated (for silver), Datawarehouse (for gold)||
+|InputFileSystem|U|File system/container of input file. <br>The input file could be in bronze layer, trusted zone or curated  zone||trusted|
 |InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
 |InputFile|U|Input file name||erp_gl_YYYYMMDD_HH_GUID.parquet|
 |InputFileDelimiter|U|Column Separator of input file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
@@ -224,7 +224,7 @@ L2TransformInstance table records the execution of each run of an L2 transform p
 |L1TransformID|S|Level 1 Transformation definition ID|||
 |NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||C2Transform-FromDWH-ToC2-Generic|
 |NotebookName|S|Name of the Databricks transform notebook||Shared/Common/C2|
-|InputFileSystem|S|File system/container where the input files are located. The input files could be located anywhere in the data lake - raw zone, curated 1 zone, curated 2 zone||trusted|
+|InputFileSystem|S|File system/container where the input files are located. The input files could be located anywhere in the data lake - bronze layer, curated 1 zone, curated 2 zone||trusted|
 |InputFileFolder|S|Folder where the input files are located||erp/gl/2020/11|
 |InputFile|S|Raw file name||erp_gl_20201105_00_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
 |InputFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
