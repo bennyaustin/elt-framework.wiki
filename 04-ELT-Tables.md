@@ -46,31 +46,31 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 
 | **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
-|IngestInstanceID|S|System generated running number to identify each execution of Ingestion|||
-|IngestID|S|System generated running number to identify ingest definition|||
-|SourceFileDropFileSystem|S|File System/Container where the external data files are uploaded in data lake||drop|
-|SourceFileDropFolder|S|Folder within the File System/Container where the external data files are uploaded in data lake||budget/2020/11|
+|IngestInstanceID|S|System generated running number <br>to identify each execution of Ingestion|||
+|IngestID|S|System generated running number <br>to identify ingest definition|||
+|SourceFileDropFileSystem|S|File System/Container where the <br>external data files are uploaded in data lake||drop|
+|SourceFileDropFolder|S|Folder within the File System/Container where the <br>external data files are uploaded in data lake||budget/2020/11|
 |SourceFileDropFile|S|External data file name||budget_20190913.csv|
-|DestinationRawFileSystem|S|File System/Container where the ingested data is uploaded as files in raw zone of data lake||raw|
-|DestinationRawFolder|S|Folder where the ingested data is uploaded as files in raw zone of data lake||erp/budget/2020/11|
+|DestinationRawFileSystem|S|File System/Container where the <br>ingested data is uploaded as files in raw zone of data lake||raw|
+|DestinationRawFolder|S|Folder where the ingested data <br>is uploaded as files in raw zone of data lake||erp/budget/2020/11|
 |DestinationRawFile|S|Name of ingested file in raw zone||budget_20201105_10_<br>617776a4-<br>e8cf-4b59-<br>a5e5-<br>da772f7283fa.parquet|
-|DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WWI.SalesOrders|
+|DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, <br>using the format SchemaName.TableName||WWI.SalesOrders|
 |DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05<br>11:59:56.0000000|
 |DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05<br>12:22:36.0000000|
 |DataFromNumber|S|First running number of data that was ingested||93830|
 |DataToNumber|S|Last running number of data that was ingested||93796|
 |SourceCount|S|Number of records in source||2048079|
-|IngestCount|S|Number of records Ingested. Depending on the source the SourceCount and TargetCount may not be same for e.g JSON files have a SourceCount=1 and TargetCount=N after flattening||2048079|
-|IngestStartTimestamp|S|Timestamp when the ADF Pipeline started execution|||
-|IngestEndTimestamp|S|Timestamp when the ADF Pipeline completed execution either successful or not|||
-|IngestStatus|S|Status of pipeline execution. Allowed values are Running,Success,ReRunSuccess,Failure,ReRunFailure|||
-|RetryCount|S|Counter that keeps track of how many times the pipeline was re-run. Will be reset after successful run. This value is checked against MaxRetries to determine if the reload should proceed||2|
-|ReloadFlag|S/U|Flag (1/0) to indicate whether the ingest instance needs to be reloaded. Manually set by user. The flag will be automatically reset after successful run. 1= Reload||0|
+|IngestCount|S|Number of records Ingested.<br>Depending on the source the SourceCount and TargetCount <br>may not be same <br>for e.g JSON files have a SourceCount=1 and TargetCount=N after flattening||2048079|
+|IngestStartTimestamp|S|Timestamp when the Pipeline started execution|||
+|IngestEndTimestamp|S|Timestamp when the Pipeline completed execution either successful or not|||
+|IngestStatus|S|Status of pipeline execution.<br>Allowed values are Running,Success,<br>ReRunSuccess,Failure,ReRunFailure|||
+|RetryCount|S|Counter that keeps track of how many times the pipeline was re-run.<br> Will be reset after successful run.<br>This value is checked against MaxRetries to determine<br> if the reload should proceed||2|
+|ReloadFlag|S/U|Flag (1/0) to indicate whether the ingest instance needs to be reloaded.<br>Manually set by user.<br>The flag will be automatically reset after successful run.<br> 1= Reload||0|
 |CreatedBy|S|User who created this record|LoginID||
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
-|ADFIngestPipelineRunID|S|Data Factory GUID of Ingestion Pipeline||a1373a9d-36eb<br>-4bf1-b8db-c382136f3b36|
+|ADFIngestPipelineRunID|S|Data Factory GUID of Ingestion Pipeline||a1373a9d-36eb<br>-4bf1-b8db<br>-c382136f3b36|
 
 ***
 
