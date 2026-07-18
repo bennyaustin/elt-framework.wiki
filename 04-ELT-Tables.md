@@ -7,14 +7,14 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | SourceSystemName          |U|An easily recognizable code to identify a data source||ERP|
 | StreamName                |U|A code to identify a subject area of data within a data source. This could be a table, view, API, file etc that's supplied by data source ||GL|
 | SourceSystemDescription   |U|Brief description of the data source and stream||General Ledger|
-| Backend                   |U|Repository Type of data source||  On-Premise SQL/Oracle/HTTP API/Drop File|
-| DataFormat                |U|Format in which data is available from data source||Table/View/CSV/JSON/OpenHub/Stored Procedure|
+| Backend                   |U|Repository Type of data source||  On-Premise SQL/<br>Oracle/<br>HTTP API/<br>Drop File|
+| DataFormat                |U|Format in which data is available from data source||Table/<br>View/<br>CSV/<br>JSON/<br>OpenHub/<br>Stored Procedure|
 | EntityName                |U|Base Table/View/API End Point||Finance.GL or API End Point|
 | WatermarkColName          |U|Column of Entity that will be used as delta/watermark column. Set to NULL if table needs to be fully ingested every time. This column can be timestamp or running number column||LAST_UPDATED|
 | DeltaFormat                 |U|Format string to format the DeltaDate/DeltaNumber in the generated query WHERE clause. See https://docs.microsoft.com/en-us/sql/t-sql/functions/format-transact-sql for format patterns. Set to NULL to use the default format||dd MMM yyyy HH:mm|
 | LastDeltaDate             |S/U|The last delta timestamp as updated by the pipeline after successful run. For the first time run, this value must be set by user to an appropriate value such as today or earliest available timestamp. Only applicable if DeltaName is set.||Today|
 | LastDeltaNumber           |S/U|Running Number of Entity that will be used as delta/watermark column. Set to NULL if table needs to be fully ingested every time or if the delta column is not a running number||OHREQUID|
-| MaxIntervalMinutes        |U|Maximum time range in minutes for which data is extracted. The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes). If not specified the date range for extract is between LastDeltaDate and Now||1 Day =1440 minutes<br>Hourly extract = 1440/24 minutes|
+| MaxIntervalMinutes        |U|Maximum time range in minutes for which data is extracted. The data is extracted from source for the range from LastDeltaDate to (LastDeltaDate +MaxIntervalMinutes). If not specified the date range for extract is between LastDeltaDate and Now||Daily =1440 minutes<br>Hourly = 1440/24 minutes|
 | MaxIntervalNumber         |U|Maximum number range for which data is extracted. The data is extracted from source for the range from LastDeltaNumber to (LastDeltaNumber +MaxIntervalNumber). If not specified the number range for extract is between LastDeltaNumber and current|||
 | DataMapping |U|DataMapping column can be used in 2 ways : (a) To give meaningful name to source column. For E.g to rename SAP German column names to English names. (b) To supply headers to external files that don't have a header.  Follow instructions mentioned here - Azure Data Factory TabularTranslator column mapping. Specified as a JSON array as per the Microsoft documentation https://docs.microsoft.com/en-us/azure/data-factory/copy-activity-schema-and-type-mapping#explicit-mapping||E.g 1 - To rename columns:<br>[<br>{ "source": { "name": "UCINSTALLA" },<br> "sink": { "name": "InstallationNumber" } <br>}, <br>{ "source": { "name": "DIVISION" },<br> "sink": { "name": "Division" } <br>} <br>] <br><br> E.g 2 - To supply headers:<br>[<br>{"source":{"ordinal":1},<br>"sink":{"name":"NMI"}<br>},<br>{"source":{"ordinal":2},<br>"sink":{"name":"SUBSTATION_ID"}<br>}<br>]|
 | SourceFileDropFileSystem  |U|File System/Container where the external data files are uploaded in data lake             ||drop|
@@ -26,7 +26,7 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | DestinationRawFileSystem  |U|File System/Container where the ingested data is uploaded as files in raw zone of data lake             ||raw|
 | DestinationRawFolder      |U|Folder where the ingested data is uploaded as files in raw zone of data lake             ||erp/gl/YYYY/MM|
 | DestinationRawFile        |U|Name of ingested file in raw zone||erp_gl_YYYYMMDD_HH_GUID.parquet|
-| DestinationRawTable        |U|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WideWorldImporters-mirror.Sales.Orders|
+| DestinationRawTable        |U|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WWI.SalesOrders|
 | RunSequence               |U|User supplied value that determines the sequence in which the pipelines will be run within a SourceSystemName. If none specified the default value will push this workload to back of queue|100|1|
 | MaxRetries                |U|Maximum number of times a failed pipeline will try to re-run before it gives up.          ||3||
 | ActiveFlag                |U|Flag to activate/deactivate the pipeline. Active=1, De-Active=0||1|
