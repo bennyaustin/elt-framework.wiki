@@ -26,6 +26,7 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 | DestinationRawFileSystem  |U|File System/Container where the ingested data is uploaded as files in raw zone of data lake             ||raw|
 | DestinationRawFolder      |U|Folder where the ingested data is uploaded as files in raw zone of data lake             ||erp/gl/YYYY/MM|
 | DestinationRawFile        |U|Name of ingested file in raw zone||erp_gl_YYYYMMDD_HH_GUID.parquet|
+| DestinationRawTable        |U|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WideWorldImporters-mirror.Sales.Orders|
 | RunSequence               |U|User supplied value that determines the sequence in which the pipelines will be run within a SourceSystemName. If none specified the default value will push this workload to back of queue|100|1|
 | MaxRetries                |U|Maximum number of times a failed pipeline will try to re-run before it gives up.          ||3||
 | ActiveFlag                |U|Flag to activate/deactivate the pipeline. Active=1, De-Active=0||1|
