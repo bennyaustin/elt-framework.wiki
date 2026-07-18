@@ -120,41 +120,44 @@ Typical business rules for L1 Transformations:
 L1TransformInstance table records the execution of each run of an L1 transform pipeline. This table is populated by transform pipeline and has capability to re-run in addition to providing basic audit logging capability and data lineage with ingested data.
 
 
-| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+| **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |L1TransformInstanceID|S|System generated running number to identify an execution of Level 1 Transform|||
 |L1TransformID|S|Level 1 Transformation definition ID|||
 |IngestInstanceID|S|Ingest Instance that created this transformation record|||
 |IngestID|S|Ingest Definition ID|||
-|NotebookName|S|Name of the Databricks transform notebook||C1Transform-Generic|
-|NotebookPath|S|Folder path where the transform notebook is located in Databricks workspace||Shared/Common/C1|
+|NotebookName|S|Name of the Spark transform notebook||C1Transform-Generic|
+|NotebookPath|S|Folder path where the transform notebook is located,<br>if using a Databricks workspace||Shared/Common/C1|
 |InputRawFileSystem|S|File system/container where the raw files are located||raw|
 |InputRawFileFolder|S|Folder where the raw files are located||erp/gl/2020/11|
-|InputRawFile|S|Raw file name||erp_gl_20201104_07_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
-|InputRawFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
-|InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header. Header=1, No Header=0||1|
-|OutputL1CurateFileSystem|S|File system/container where the transformed files will be written||trusted|
+|InputRawFile|S|Raw file name||gl_20201104_07_b20469a3-d31e-4276-8677-9e6f6279660a<br>.parquet|
+|InputRawFileDelimiter|S|Column Separator of raw file when the file is CSV, TXT or tab separated.<br> Not applicable for JSON, Parquet, ORC, XML files||\||
+|InputFileHeaderFlag|S|Flag (1/0) to indicate if the raw file has a header.<br> Header=1, No Header=0||1|
+|InputRawTable|S|Raw table name||WWI.SalesOrders|
+|DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05<br>11:59:56.0000000|
+|DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05<br>12:22:36.0000000|
+|OutputL1CurateFileSystem|S|File system/container where the transformed files will be written||silver|
 |OutputL1CuratedFolder|S|Folder where the transformed files will be written||erp/gl/2020/11|
-|OutputL1CuratedFile|S|Transformed file name||mdw_npd_interval_data_20190912_16_b20469a3-d31e-4276-8677-9e6f6279660a.parquet|
-|OutputL1CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated. Not applicable for JSON, Parquet, ORC, XML files||\||
+|OutputL1CuratedFile|S|Transformed file name||mdw_npd_interval_data<br>_20190912_16<br>_b20469a3-d31e-4276<br>-8677-9e6f6279660a<br>.parquet|
+|OutputL1CuratedFileDelimiter|S|Column Separator of transformed file when the file is CSV, TXT or tab separated.<br>Not applicable for JSON, Parquet, ORC, XML files||\||
 |OutputL1CuratedFileFormat|S|Type of transformed file||Parquet/ORC/CSV|
-|OutputL1CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file. Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
-|OutputDWStagingTable|S|Temporary DWH table that stages the transformed data for MERGE updates ||STG.FIN_GL|
-|LookupColumns|S|Unique Key Columns that is required for MERGE updates. If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code\|start_dt|
+|OutputL1CuratedFileWriteMode|S|Control field that determines how the transformed data is written to curated file.<br>Valid values are append, overwrite,ignore,error or errorifexists|overwrite|overwrite|
+|OutputDWStagingTable|S|Temporary table that stages the transformed data for MERGE updates ||STG.FIN_GL|
+|LookupColumns|S|Unique Key Columns that is required for MERGE updates.<br>If there are multiple columns separate them with a pipe (\|)|| company_code\|gl_code<br>\|start_dt|
 |OutputDWTable|S|DWH table that stores the transformed data||FIN.GL|
-|OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table. Valid values are append, overwrite,ignore,error and errorifexists|append|append|
+|OutputDWTableWriteMode|S|Control field that determines how the transformed data is written to DWH table.<br>Valid values are append, overwrite,ignore,error and errorifexists|append|append|
 |IngestCount|S|Total number of records extracted from data source|||
 |L1TransformInsertCount|S|Total Number of records inserted by the transformation|||
 |L1TransformUpdateCount|S|Total Number of records updated by the transformation|||
 |L1TransformDeleteCount|S|Total Number of records deleted by the transformation|||
 |L1TransformStartTimestamp|S|Timestamp when the transform started|||
 |L1TransformEndTimestamp|S|Timestamp when the transformed finished - successful or otherwise|||
-|L1TransformStatus|S|Status of transformation. Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
-|RetryCount|S|Count of retries attempted on a failed transform. If the the count reaches MaxRetries, the transform will not attempt to retry. The count is reset after a successful run.|||
-|ActiveFlag|S|Flag (1/0) to indicate whether the transform instance is active or not. Flag set to active by default and will be reset after a successful run. A failed run will set the ActiveFlag until MaxRetries is reached|1||
-|ReRunL1TransformFlag|S/U|Flag (1/0) to rerun a transform. By default the flag is set to 0 after successful run. It has to be manually set for a re-run|0||
-|IngestADFPipelineRunID|S|GUID of the ADF Ingestion pipeline that created this record||31f5db5f-0b7d-469e-9e7b-6398231eadea|
-|L1TransformADFPipelineRunID|S|GUID of the ADF Transformation pipeline that executed this transform instance||bd9abf6f-8309-412d-b583-fc83db0430ea|
+|L1TransformStatus|S|Status of transformation.<br> Valid values are Running,Success,Failure,ReRunFailure or ReRunSuccess|||
+|RetryCount|S|Count of retries attempted on a failed transform.<br> If the the count reaches MaxRetries, the transform will not attempt to retry.<br> The count is reset after a successful run.|||
+|ActiveFlag|S|Flag (1/0) to indicate whether the transform instance is active or not. <br>Flag set to active by default and will be reset after a successful run.<br> A failed run will set the ActiveFlag until MaxRetries is reached|1||
+|ReRunL1TransformFlag|S/U|Flag (1/0) to rerun a transform.<br> By default the flag is set to 0 after successful run.<br> It has to be manually set for a re-run|0||
+|IngestADFPipelineRunID|S|GUID of the Ingestion pipeline that created this record||31f5db5f<br>-0b7d-469e<br>-9e7b-6398231eadea|
+|L1TransformADFPipelineRunID|S|GUID of the Transformation pipeline that executed this transform instance||bd9abf6f<br>-8309-412d-b583<br>-fc83db0430ea|
 |CreatedBy|S|User who created this record|LoginID||
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
