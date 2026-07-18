@@ -88,7 +88,7 @@ Typical business rules for L1 Transformations:
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |L1TransformID|S|System generated running number that identifies a Level 1 Transform configuration|||
 |IngestID|U|Ingestion workload for which this transformation applies to.<br>An Ingestion workload can be transformed in more than one way.|||
-|ComputePath|U|Folder path where the transform compute is located.<br>For instance, the folder where the Spark notebook is located in workspace||Shared/Common/C1|
+|ComputePath|U|Folder path where the transform compute is located.<br>For instance, the folder where the Spark notebook is located in Databricks workspace|||
 |ComputeName|U|Name of the transform compute.<br> For instance, the name of the Spark notebook <br>or Stored Procedure that does the transform||C1Transform-Generic|
 |InputRawFileSystem|U|File system/container where the raw files are located||raw|
 |InputRawFileFolder|U|Folder where the raw files are located||erp/gl/YYYY/MM|
