@@ -44,19 +44,19 @@ IngestDefintition is a configuration table that specifies how the data is extrac
 # 2. IngestInstance
 IngestInstance table records the execution of each run of an ingest pipeline. This table is populated by ingestion pipeline and has capability to re-run in addition to providing basic audit logging capability
 
-| **Column**                    | **System/User**|**Description**|**Default**|**Example**|
+| **Column**                    | **System/<br>User**|**Description**|**Default**|**Example**|
 |:---------------------------|:-------------|:-------------|:-------------|:-------------|
 |IngestInstanceID|S|System generated running number to identify each execution of Ingestion|||
 |IngestID|S|System generated running number to identify ingest definition|||
 |SourceFileDropFileSystem|S|File System/Container where the external data files are uploaded in data lake||drop|
 |SourceFileDropFolder|S|Folder within the File System/Container where the external data files are uploaded in data lake||budget/2020/11|
 |SourceFileDropFile|S|External data file name||budget_20190913.csv|
-|DestinationRawFileSystem|S|File System/Container where the ingested data is uploaded as files in raw zone of data lake||	raw|
+|DestinationRawFileSystem|S|File System/Container where the ingested data is uploaded as files in raw zone of data lake||raw|
 |DestinationRawFolder|S|Folder where the ingested data is uploaded as files in raw zone of data lake||erp/budget/2020/11|
-|DestinationRawFile|S|Name of ingested file in raw zone||erp_budget_20201105_10_617776a4-e8cf-4b59-a5e5-da772f7283fa.parquet|
-|DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WideWorldImporters-mirror.Sales.Orders|
-|DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05 11:59:56.0000000|
-|DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05 12:22:36.0000000|
+|DestinationRawFile|S|Name of ingested file in raw zone||budget_20201105_10_<br>617776a4-<br>e8cf-4b59-<br>a5e5-<br>da772f7283fa.parquet|
+|DestinationRawTable|S|Table name, if ingested into the Raw Zone as a Delta Lake table, using the format SchemaName.TableName||WWI.SalesOrders|
+|DataFromTimestamp|S|First Timestamp of data that was ingested||2019-03-05<br>11:59:56.0000000|
+|DataToTimestamp|S|Last Timestamp of the data that was ingested||2019-03-05<br>12:22:36.0000000|
 |DataFromNumber|S|First running number of data that was ingested||93830|
 |DataToNumber|S|Last running number of data that was ingested||93796|
 |SourceCount|S|Number of records in source||2048079|
@@ -70,7 +70,7 @@ IngestInstance table records the execution of each run of an ingest pipeline. Th
 |CreatedTimestamp|S|Timestamp of record creation|Now||
 |ModifiedBy|S|User who modified this record|LoginID||
 |ModifiedTimestamp|S|Timestamp of record creation|Now||
-|ADFIngestPipelineRunID|S|Data Factory GUID of Ingestion Pipeline||a1373a9d-36eb-4bf1-b8db-c382136f3b36|
+|ADFIngestPipelineRunID|S|Data Factory GUID of Ingestion Pipeline||a1373a9d-36eb<br>-4bf1-b8db-c382136f3b36|
 
 ***
 
