@@ -181,7 +181,7 @@ Typical L2 Transformations:
 |IngestID|U|Ingestion workload for which this transformation applies to.<br> An Ingestion workload can be transformed in more than one way.|||
 |L1TransformID|U|Level 1 transformation id for which this transformation applies to. <br>A Level 1 transformation can be transformed in more than one way.|||
 |ComputePath|U|Folder path where the transform compute is located. <br>For instance, if using Databricks the folder where the Spark notebook is located in workspace|||
-|ComputeName|U|Name of the transform compute.<br> For instance, the name of the Spark notebook or Stored Procedure that does the transform||L2Transform-Generic|
+|ComputeName|U|Name of the transform compute.<br> For instance, the name of the Spark notebook or Stored Procedure that does the transform||createMonthlySalesSnapshot|
 |InputType|U|Type of data source for this transformation. <br>Allowed values - Raw (for bronze), Curated (for silver), Datawarehouse (for gold)||
 |InputFileSystem|U|File system/container of input file. <br>The input file could be in bronze layer, trusted zone or curated  zone||silver|
 |InputFileFolder|U|Folder where the input files are located||erp/gl/YYYY/MM|
